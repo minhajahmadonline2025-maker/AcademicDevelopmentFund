@@ -120,8 +120,36 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#f8fafc}
 .del-cf p{font-size:11px;color:#991b1b;font-weight:600;margin-bottom:8px}
 .del-cf .dinfo{font-size:10px;color:#7f1d1d;margin-bottom:7px;padding:5px 7px;background:#fff;border-radius:4px}
 .po{display:none}
-@media print{@page{margin:10mm 8mm;size:A4}body{background:#fff!important}.sidebar,.topbar,.toastc,.no-print{display:none!important}.main{margin-left:0!important}.ctr{padding:0!important}.sec{display:none!important}.po{display:block!important}table{font-size:8.5px}thead th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:3px 5px!important}tbody td{padding:2px 5px!important}.pb{page-break-before:always}.npb{page-break-inside:avoid}}
-@media(max-width:1024px){.g2,.g3{grid-template-columns:1fr}}
+
+/* ===== PRINT SECTION CARDS ===== */
+.rpt-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.rpt-card{background:var(--bc);border:1px solid var(--bd);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .2s,transform .15s;cursor:default}
+.rpt-card:hover{box-shadow:var(--sl);transform:translateY(-2px)}
+.rpt-card-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rpt-card-ttl{font-size:13px;font-weight:800;color:var(--tx)}
+.rpt-card-desc{font-size:11px;color:var(--tm);line-height:1.5}
+.rpt-card-actions{display:flex;gap:8px;margin-top:4px}
+.rpt-card-actions .btn{flex:1;font-size:11px;padding:7px 10px}
+.rpt-cls-sel{margin-top:4px}
+.rpt-cls-sel select{width:100%;padding:8px 10px;border:2px solid var(--bd);border-radius:var(--rs);font-family:inherit;font-size:12px;color:var(--tx);background:#fff;outline:none;transition:border-color .2s}
+.rpt-cls-sel select:focus{border-color:var(--pl)}
+
+@media print{
+  @page{margin:12mm 10mm;size:A4}
+  body{background:#fff!important}
+  .sidebar,.topbar,.toastc,.no-print,.modal-ov{display:none!important}
+  .main{margin-left:0!important}
+  .ctr{padding:0!important}
+  .sec{display:none!important}
+  .po{display:block!important}
+  table{font-size:8.5px}
+  thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pb{page-break-before:always}
+  .npb{page-break-inside:avoid}
+  .pr-page{page-break-after:always}
+  .pr-page:last-child{page-break-after:avoid}
+}
+@media(max-width:1024px){.g2,.g3,.rpt-grid{grid-template-columns:1fr}}
 @media(max-width:768px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.mbtn{display:flex}.ctr{padding:12px}.sgrid{grid-template-columns:1fr}.topbar{padding:0 12px}.rdog{flex-direction:column}.stinf .sirow{flex-direction:column;gap:3px}.stc .stv{font-size:18px}.actcell{white-space:nowrap}}
 .mt4{margin-top:14px}.mb4{margin-bottom:14px}
 .fbtw{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -138,106 +166,173 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#f8fafc}
 </head>
 <body>
 <div class="initov" id="initOv">
-<div style="width:40px;height:40px;background:linear-gradient(135deg,var(--pl),var(--a));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;">A</div>
-<h2>Malik Deenar Islamic Academy</h2>
-<p id="initSt">Initializing...</p>
-<div class="ibtrk"><div class="ibtfl" id="initBr"></div></div>
+  <div style="width:40px;height:40px;background:linear-gradient(135deg,var(--pl),var(--a));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;">A</div>
+  <h2>Malik Deenar Islamic Academy</h2>
+  <p id="initSt">Initializing...</p>
+  <div class="ibtrk"><div class="ibtfl" id="initBr"></div></div>
 </div>
 <div class="toastc" id="toastC"></div>
 <div class="sov" id="sideOv"></div>
 <aside class="sidebar" id="sidebar">
-<div class="sh"><div class="slogo"><div class="iw">A</div><h1>MDIA - ADF<span>Malik Deenar Islamic Academy</span></h1></div></div>
-<nav class="snav">
-<div class="nl">Main</div>
-<a class="ni active" data-section="overview"><i class="fas fa-chart-pie"></i> Overview</a>
-<a class="ni" data-section="addAmount"><i class="fas fa-plus-circle"></i> Add Amount</a>
-<a class="ni" data-section="expense"><i class="fas fa-receipt"></i> Expense</a>
-<div class="nl">Data</div>
-<a class="ni" data-section="reports"><i class="fas fa-table"></i> Reports</a>
-<a class="ni" data-section="students"><i class="fas fa-user-graduate"></i> Students <span class="scbdg" id="scBdg">0</span></a>
-<div class="nl">Export</div>
-<a class="ni" data-section="printSection"><i class="fas fa-print"></i> Print / Export</a>
-</nav>
-<div class="sft">MDIA-ADF v1.0</div>
+  <div class="sh"><div class="slogo"><div class="iw">A</div><h1>MDIA - ADF<span>Malik Deenar Islamic Academy</span></h1></div></div>
+  <nav class="snav">
+    <div class="nl">Main</div>
+    <a class="ni active" data-section="overview"><i class="fas fa-chart-pie"></i> Overview</a>
+    <a class="ni" data-section="addAmount"><i class="fas fa-plus-circle"></i> Add Amount</a>
+    <a class="ni" data-section="expense"><i class="fas fa-receipt"></i> Expense</a>
+    <div class="nl">Data</div>
+    <a class="ni" data-section="reports"><i class="fas fa-table"></i> Reports</a>
+    <a class="ni" data-section="students"><i class="fas fa-user-graduate"></i> Students <span class="scbdg" id="scBdg">0</span></a>
+    <div class="nl">Export</div>
+    <a class="ni" data-section="printSection"><i class="fas fa-print"></i> Print / Export</a>
+  </nav>
+  <div class="sft">MDIA-ADF v1.0</div>
 </aside>
+
 <div class="main">
-<header class="topbar">
-<div class="tl2"><button class="mbtn" id="menuB"><i class="fas fa-bars"></i></button><div class="ttl" id="topTt">Overview</div></div>
-<div class="tr"><span class="tbg"><i class="fas fa-circle" style="font-size:5px;color:var(--a);margin-right:3px;"></i> Live</span></div>
-</header>
-<div class="ctr">
+  <header class="topbar">
+    <div class="tl2"><button class="mbtn" id="menuB"><i class="fas fa-bars"></i></button><div class="ttl" id="topTt">Overview</div></div>
+    <div class="tr"><span><i class="fas fa-circle" style="font-size:5px;color:var(--a);margin-right:3px;"></i> Live</span></div>
+  </header>
+  <div class="ctr">
 
-<div class="sec active" id="sec-overview">
-<div class="sgrid">
-<div class="stc ic"><div class="stl"><i class="fas fa-arrow-down"></i> Total Income</div><div class="stv" id="ovInc">&#8377;0</div><div class="sti"><i class="fas fa-wallet"></i></div></div>
-<div class="stc ec"><div class="stl"><i class="fas fa-arrow-up"></i> Total Expense</div><div class="stv" id="ovExp">&#8377;0</div><div class="sti"><i class="fas fa-credit-card"></i></div></div>
-<div class="stc bal"><div class="stl"><i class="fas fa-scale-balanced"></i> Balance</div><div class="stv" id="ovBal">&#8377;0</div><div class="sti"><i class="fas fa-piggy-bank"></i></div></div>
-</div>
-<div class="g2">
-<div class="card"><div class="ctit"><i class="fas fa-clock-rotate-left"></i> Latest Transactions</div><div class="twrap"><table><thead><tr><th>Date</th><th>Name</th><th>Type</th><th>Amount</th></tr></thead><tbody id="ovLtx"></tbody></table></div><div class="emst" id="ovLE"><i class="fas fa-inbox"></i><p>No transactions yet</p></div></div>
-<div class="card"><div class="ctit"><i class="fas fa-chart-bar"></i> Class-wise Collection</div><div id="ovCB"></div><div class="emst" id="ovCE"><i class="fas fa-chart-simple"></i><p>No data</p></div></div>
-</div>
-</div>
+    <!-- OVERVIEW -->
+    <div class="sec active" id="sec-overview">
+      <div class="sgrid">
+        <div class="stc ic"><div class="stl"><i class="fas fa-arrow-down"></i> Total Income</div><div class="stv" id="ovInc">&#8377;0</div><div class="sti"><i class="fas fa-wallet"></i></div></div>
+        <div class="stc ec"><div class="stl"><i class="fas fa-arrow-up"></i> Total Expense</div><div class="stv" id="ovExp">&#8377;0</div><div class="sti"><i class="fas fa-credit-card"></i></div></div>
+        <div class="stc bal"><div class="stl"><i class="fas fa-scale-balanced"></i> Balance</div><div class="stv" id="ovBal">&#8377;0</div><div class="sti"><i class="fas fa-piggy-bank"></i></div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ctit"><i class="fas fa-clock-rotate-left"></i> Latest Transactions</div><div class="twrap"><table><thead><tr><th>Date</th><th>Name</th><th>Type</th><th>Amount</th></tr></thead><tbody id="ovLtx"></tbody></table></div><div class="emst" id="ovLE"><i class="fas fa-inbox"></i><p>No transactions yet</p></div></div>
+        <div class="card"><div class="ctit"><i class="fas fa-chart-bar"></i> Class-wise Collection</div><div id="ovCB"></div><div class="emst" id="ovCE"><i class="fas fa-chart-simple"></i><p>No data</p></div></div>
+      </div>
+    </div>
 
-<div class="sec" id="sec-addAmount">
-<div style="max-width:500px;">
-<div class="card">
-<div class="ctit"><i class="fas fa-plus-circle"></i> Add Income Amount</div>
-<div class="rdog"><div class="rdop"><input type="radio" name="aT" id="aTS" value="student" checked><label for="aTS"><i class="fas fa-user-graduate"></i> Student</label></div><div class="rdop"><input type="radio" name="aT" id="aTO" value="other"><label for="aTO"><i class="fas fa-user"></i> Other</label></div></div>
-<div id="aSF"><div class="fgrp"><label class="flbl">AD No</label><input type="text" class="finp" id="aAd" placeholder="Enter AD Number" autocomplete="off"></div><div class="stinf" id="aSI"><div class="sirow"><div><span class="sil">Name:</span> <span class="sivl" id="aSN">—</span></div><div><span class="sil">Class:</span> <span class="sivl" id="aSC">—</span></div><div><span class="sil">Paid:</span> <span class="sivl" id="aSP">—</span></div></div></div><div class="stinf" id="aSNF"><div class="sinfl"><i class="fas fa-exclamation-triangle"></i> Student not found</div></div><div class="feent" id="aFN" style="display:none;"><i class="fas fa-info-circle"></i> Each student should pay <strong>&#8377;3,000</strong></div></div>
-<div id="aOF" style="display:none;"><div class="fgrp"><label class="flbl">Name</label><input type="text" class="finp" id="aON" placeholder="Enter name"></div></div>
-<div class="fgrp"><label class="flbl">Amount (&#8377;)</label><input type="number" class="finp af" id="aAI" placeholder="0" min="1" value="3000"></div>
-<button class="btn btn-p btn-blk" id="aAB"><i class="fas fa-check"></i> Add Amount</button>
-</div>
-</div>
-</div>
+    <!-- ADD AMOUNT -->
+    <div class="sec" id="sec-addAmount">
+      <div style="max-width:500px;">
+        <div class="card">
+          <div class="ctit"><i class="fas fa-plus-circle"></i> Add Income Amount</div>
+          <div class="rdog"><div class="rdop"><input type="radio" name="aT" id="aTS" value="student" checked><label for="aTS"><i class="fas fa-user-graduate"></i> Student</label></div><div class="rdop"><input type="radio" name="aT" id="aTO" value="other"><label for="aTO"><i class="fas fa-user"></i> Other</label></div></div>
+          <div id="aSF"><div class="fgrp"><label class="flbl">AD No</label><input type="text" class="finp" id="aAd" placeholder="Enter AD Number" autocomplete="off"></div><div class="stinf" id="aSI"><div class="sirow"><div><span class="sil">Name:</span> <span class="sivl" id="aSN">—</span></div><div><span class="sil">Class:</span> <span class="sivl" id="aSC">—</span></div><div><span class="sil">Paid:</span> <span class="sivl" id="aSP">—</span></div></div></div><div class="stinf" id="aSNF"><div class="sinfl"><i class="fas fa-exclamation-triangle"></i> Student not found</div></div><div class="feent" id="aFN" style="display:none;"><i class="fas fa-info-circle"></i> Each student should pay <strong>&#8377;3,000</strong></div></div>
+          <div id="aOF" style="display:none;"><div class="fgrp"><label class="flbl">Name</label><input type="text" class="finp" id="aON" placeholder="Enter name"></div></div>
+          <div class="fgrp"><label class="flbl">Amount (&#8377;)</label><input type="number" class="finp af" id="aAI" placeholder="0" min="1" value="3000"></div>
+          <button class="btn btn-p btn-blk" id="aAB"><i class="fas fa-check"></i> Add Amount</button>
+        </div>
+      </div>
+    </div>
 
-<div class="sec" id="sec-expense">
-<div style="max-width:500px;">
-<div class="card">
-<div class="ctit"><i class="fas fa-receipt"></i> Add Expense</div>
-<div class="fgrp"><label class="flbl">Amount (&#8377;)</label><input type="number" class="finp" id="eAm" placeholder="Enter amount" min="1"></div>
-<div class="fgrp"><label class="flbl">Reason</label><input type="text" class="finp" id="eRe" placeholder="e.g. Books, Maintenance"></div>
-<div class="fgrp"><label class="flbl">Description (optional)</label><textarea class="ftarea" id="eDe" placeholder="Details..."></textarea></div>
-<button class="btn btn-d btn-blk" id="eAB"><i class="fas fa-minus-circle"></i> Add Expense</button>
-</div>
-</div>
-</div>
+    <!-- EXPENSE -->
+    <div class="sec" id="sec-expense">
+      <div style="max-width:500px;">
+        <div class="card">
+          <div class="ctit"><i class="fas fa-receipt"></i> Add Expense</div>
+          <div class="fgrp"><label class="flbl">Amount (&#8377;)</label><input type="number" class="finp" id="eAm" placeholder="Enter amount" min="1"></div>
+          <div class="fgrp"><label class="flbl">Reason</label><input type="text" class="finp" id="eRe" placeholder="e.g. Books, Maintenance"></div>
+          <div class="fgrp"><label class="flbl">Description (optional)</label><textarea class="ftarea" id="eDe" placeholder="Details..."></textarea></div>
+          <button class="btn btn-d btn-blk" id="eAB"><i class="fas fa-minus-circle"></i> Add Expense</button>
+        </div>
+      </div>
+    </div>
 
-<div class="sec" id="sec-reports">
-<div class="sgrid mb4">
-<div class="stc ic"><div class="stl"><i class="fas fa-arrow-down"></i> Total Income</div><div class="stv" id="rpInc">&#8377;0</div></div>
-<div class="stc ec"><div class="stl"><i class="fas fa-arrow-up"></i> Total Expense</div><div class="stv" id="rpExp">&#8377;0</div></div>
-<div class="stc bal"><div class="stl"><i class="fas fa-scale-balanced"></i> Balance</div><div class="stv" id="rpBal">&#8377;0</div></div>
-</div>
-<div class="g2">
-<div class="card"><div class="ctit"><i class="fas fa-chart-bar"></i> Class-wise Total</div><div id="rpCB"></div><div class="emst" id="rpCE"><i class="fas fa-chart-simple"></i><p>No data</p></div></div>
-<div class="card"><div class="ctit"><i class="fas fa-list"></i> All Transactions</div><div class="twrap"><table><thead><tr><th>Date</th><th>Name</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="rpTx"></tbody></table></div><div class="emst" id="rpTE"><i class="fas fa-inbox"></i><p>No transactions</p></div></div>
-</div>
-<div class="card mt4"><div class="ctit"><i class="fas fa-receipt"></i> All Expenses</div><div class="twrap"><table><thead><tr><th>Date</th><th>Reason</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody id="rpEx"></tbody></table></div><div class="emst" id="rpEE"><i class="fas fa-inbox"></i><p>No expenses</p></div></div>
-</div>
+    <!-- REPORTS -->
+    <div class="sec" id="sec-reports">
+      <div class="sgrid mb4">
+        <div class="stc ic"><div class="stl"><i class="fas fa-arrow-down"></i> Total Income</div><div class="stv" id="rpInc">&#8377;0</div></div>
+        <div class="stc ec"><div class="stl"><i class="fas fa-arrow-up"></i> Total Expense</div><div class="stv" id="rpExp">&#8377;0</div></div>
+        <div class="stc bal"><div class="stl"><i class="fas fa-scale-balanced"></i> Balance</div><div class="stv" id="rpBal">&#8377;0</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ctit"><i class="fas fa-chart-bar"></i> Class-wise Total</div><div id="rpCB"></div><div class="emst" id="rpCE"><i class="fas fa-chart-simple"></i><p>No data</p></div></div>
+        <div class="card"><div class="ctit"><i class="fas fa-list"></i> All Transactions</div><div class="twrap"><table><thead><tr><th>Date</th><th>Name</th><th>Type</th><th>Amount</th><th></th></tr></thead><tbody id="rpTx"></tbody></table></div><div class="emst" id="rpTE"><i class="fas fa-inbox"></i><p>No transactions</p></div></div>
+      </div>
+      <div class="card mt4"><div class="ctit"><i class="fas fa-receipt"></i> All Expenses</div><div class="twrap"><table><thead><tr><th>Date</th><th>Reason</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody id="rpEx"></tbody></table></div><div class="emst" id="rpEE"><i class="fas fa-inbox"></i><p>No expenses</p></div></div>
+    </div>
 
-<div class="sec" id="sec-students">
-<div class="fbtw mb4"><div class="ctit" style="margin-bottom:0;"><i class="fas fa-user-graduate"></i> Students</div><div style="display:flex;align-items:center;gap:10px;"><span class="tsm tmut" id="stLb">0 students</span><button class="btn btn-p btn-s" id="addStuBtn"><i class="fas fa-user-plus"></i> Add Student</button></div></div>
-<div class="fgrp" style="margin-bottom:12px;"><input type="text" class="finp" id="stSrch" placeholder="Search by AD No or Name..."></div>
-<div class="twrap"><table><thead><tr><th>AD No</th><th>Name</th><th>Class</th><th>Paid</th><th>Status</th><th></th></tr></thead><tbody id="stTbl"></tbody></table></div>
-<div class="emst" id="stEm"><i class="fas fa-users"></i><p>No students</p></div>
-</div>
+    <!-- STUDENTS -->
+    <div class="sec" id="sec-students">
+      <div class="fbtw mb4"><div class="ctit" style="margin-bottom:0;"><i class="fas fa-user-graduate"></i> Students</div><div style="display:flex;align-items:center;gap:10px;"><span class="tsm tmut" id="stLb">0 students</span><button class="btn btn-p btn-s" id="addStuBtn"><i class="fas fa-user-plus"></i> Add Student</button></div></div>
+      <div class="fgrp" style="margin-bottom:12px;"><input type="text" class="finp" id="stSrch" placeholder="Search by AD No or Name..."></div>
+      <div class="twrap"><table><thead><tr><th>AD No</th><th>Name</th><th>Class</th><th>Paid</th><th>Status</th><th></th></tr></thead><tbody id="stTbl"></tbody></table></div>
+      <div class="emst" id="stEm"><i class="fas fa-users"></i><p>No students</p></div>
+    </div>
 
-<div class="sec" id="sec-printSection">
-<div class="card no-print mb4">
-<div class="ctit"><i class="fas fa-print"></i> Print / Export Reports</div>
-<div class="g2"><button class="btn btn-p" id="prFull"><i class="fas fa-file-invoice-dollar"></i> Total Report</button><button class="btn btn-o" id="prCls"><i class="fas fa-users"></i> Class-wise (A4)</button></div>
-<div class="g2 mt4"><button class="btn btn-o" id="prExp"><i class="fas fa-receipt"></i> Expense Report</button><button class="btn btn-o" id="prSingle"><i class="fas fa-print"></i> Single Class</button></div>
-<div class="fgrp mt4" style="max-width:260px;"><select class="fsel" id="prSel"><option value="">Select Class</option></select></div>
-</div>
-</div>
+    <!-- ===== PRINT / EXPORT ===== -->
+    <div class="sec" id="sec-printSection">
+      <div class="ctit no-print" style="margin-bottom:18px;"><i class="fas fa-print"></i> Print &amp; Export Reports</div>
+      <div class="rpt-grid no-print">
 
-</div>
-</div>
+        <!-- Card 1: Expense Report -->
+        <div class="rpt-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="rpt-card-ico" style="background:#fef2f2;color:#dc2626;"><i class="fas fa-receipt"></i></div>
+            <div>
+              <div class="rpt-card-ttl">Expense Report</div>
+              <div class="rpt-card-desc">All recorded expenses with date, reason, description &amp; total</div>
+            </div>
+          </div>
+          <div class="rpt-card-actions">
+            <button class="btn btn-p" id="prExp"><i class="fas fa-print"></i> Print</button>
+            <button class="btn btn-o" id="prExpCsv"><i class="fas fa-file-csv"></i> CSV</button>
+          </div>
+        </div>
 
-<div class="modal-ov" id="choiceMo"><div class="modal-box"><div class="modal-hd"><h3 id="choiceTi"><i class="fas fa-file-export" style="color:var(--p);margin-right:6px;"></i> Export Option</h3><button class="modal-x" id="choiceX"><i class="fas fa-times"></i></button></div><div class="modal-bd"><p class="tsm tmut" style="margin-bottom:12px;">How would you like to export?</p><div style="display:flex;gap:8px;"><button class="btn btn-p" style="flex:1;" id="choicePr"><i class="fas fa-print"></i> Print</button><button class="btn btn-o" style="flex:1;" id="choiceCsv"><i class="fas fa-file-csv"></i> CSV</button></div></div></div></div>
+        <!-- Card 2: Class-wise Income -->
+        <div class="rpt-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="rpt-card-ico" style="background:#ecfdf5;color:#065f46;"><i class="fas fa-chart-bar"></i></div>
+            <div>
+              <div class="rpt-card-ttl">Class-wise Income Report</div>
+              <div class="rpt-card-desc">Income summary per class — collected, pending &amp; expected totals</div>
+            </div>
+          </div>
+          <div class="rpt-card-actions">
+            <button class="btn btn-p" id="prClsInc"><i class="fas fa-print"></i> Print</button>
+            <button class="btn btn-o" id="prClsIncCsv"><i class="fas fa-file-csv"></i> CSV</button>
+          </div>
+        </div>
 
+        <!-- Card 3: All Classes Student Status (10 pages) -->
+        <div class="rpt-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="rpt-card-ico" style="background:#eff6ff;color:#1d4ed8;"><i class="fas fa-users"></i></div>
+            <div>
+              <div class="rpt-card-ttl">All Classes Student Status</div>
+              <div class="rpt-card-desc">One page per class — each student's paid, unpaid &amp; partial status (10 pages)</div>
+            </div>
+          </div>
+          <div class="rpt-card-actions">
+            <button class="btn btn-p" id="prAllCls"><i class="fas fa-print"></i> Print All</button>
+            <button class="btn btn-o" id="prAllClsCsv"><i class="fas fa-file-csv"></i> CSV</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Select Class Report -->
+        <div class="rpt-card">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="rpt-card-ico" style="background:#fffbeb;color:#92400e;"><i class="fas fa-filter"></i></div>
+            <div>
+              <div class="rpt-card-ttl">Select Class Report</div>
+              <div class="rpt-card-desc">Pick a class and print or export all students in that class with payment status</div>
+            </div>
+          </div>
+          <div class="rpt-cls-sel">
+            <select id="prSel"><option value="">— Select Class —</option></select>
+          </div>
+          <div class="rpt-card-actions">
+            <button class="btn btn-p" id="prSingle"><i class="fas fa-print"></i> Print</button>
+            <button class="btn btn-o" id="prSingleCsv"><i class="fas fa-file-csv"></i> CSV</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /ctr -->
+</div><!-- /main -->
+
+<!-- MODALS (same as original) -->
 <div class="modal-ov" id="addStuMo"><div class="modal-box"><div class="modal-hd"><h3><i class="fas fa-user-plus" style="color:var(--p);margin-right:6px;"></i> Add New Student</h3><button class="modal-x" id="addStuX"><i class="fas fa-times"></i></button></div><div class="modal-bd"><div class="fgrp"><label class="flbl">AD No</label><input type="text" class="finp" id="newStAd" placeholder="Enter new AD Number"></div><div class="fgrp"><label class="flbl">Name</label><input type="text" class="finp" id="newStNm" placeholder="Student name"></div><div class="fgrp" style="margin-bottom:0;"><label class="flbl">Class</label><select class="fsel" id="newStCl"><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></div></div><div class="modal-ft"><button class="btn btn-s btn-o" id="addStuCan">Cancel</button><button class="btn btn-s btn-p" id="addStuSav"><i class="fas fa-plus"></i> Add Student</button></div></div></div>
 
 <div class="modal-ov" id="edStMo"><div class="modal-box"><div class="modal-hd"><h3><i class="fas fa-user-edit" style="color:var(--p);margin-right:6px;"></i> Edit Student</h3><button class="modal-x" id="edStX"><i class="fas fa-times"></i></button></div><div class="modal-bd"><div class="fgrp"><label class="flbl">AD No</label><input type="text" class="finp" id="edStAd" style="background:#f8fafc;color:var(--tm);" readonly></div><div class="fgrp"><label class="flbl">Name</label><input type="text" class="finp" id="edStNm" placeholder="Student name"></div><div class="fgrp" style="margin-bottom:0;"><label class="flbl">Class</label><select class="fsel" id="edStCl"><option value="1">Class 1</option><option value="2">Class 2</option><option value="3">Class 3</option><option value="4">Class 4</option><option value="5">Class 5</option><option value="6">Class 6</option><option value="7">Class 7</option><option value="8">Class 8</option><option value="9">Class 9</option><option value="10">Class 10</option></select></div><div class="del-cf" id="edStDl" style="display:none;"><p><i class="fas fa-exclamation-triangle"></i> Delete permanently?</p><div class="dinfo" id="edStDi"></div><div style="display:flex;gap:6px;"><button class="btn btn-d btn-s" id="edStDlY"><i class="fas fa-trash"></i> Yes, Delete</button><button class="btn btn-s btn-o" id="edStDlN" style="color:var(--dn);border-color:#fecaca;">Cancel</button></div></div></div><div class="modal-ft" id="edStFt"><button class="btn btn-s btn-o" id="edStDlB" style="color:var(--dn);border-color:#fecaca;margin-right:auto;"><i class="fas fa-trash"></i> Delete</button><button class="btn btn-s btn-o" id="edStCan">Cancel</button><button class="btn btn-s btn-p" id="edStSav"><i class="fas fa-save"></i> Save</button></div></div></div>
@@ -246,12 +341,14 @@ tbody tr{transition:background .15s}tbody tr:hover{background:#f8fafc}
 
 <div class="modal-ov" id="edExMo"><div class="modal-box"><div class="modal-hd"><h3><i class="fas fa-edit" style="color:var(--dn);margin-right:6px;"></i> Edit Expense</h3><button class="modal-x" id="edExX"><i class="fas fa-times"></i></button></div><div class="modal-bd"><div class="fgrp"><label class="flbl">Amount (&#8377;)</label><input type="number" class="finp" id="edExAmt" min="1"></div><div class="fgrp"><label class="flbl">Reason</label><input type="text" class="finp" id="edExRea"></div><div class="fgrp" style="margin-bottom:0;"><label class="flbl">Description</label><textarea class="ftarea" id="edExDesc"></textarea></div><div class="del-cf" id="edExDl" style="display:none;"><p><i class="fas fa-exclamation-triangle"></i> Delete this expense?</p><div style="display:flex;gap:6px;"><button class="btn btn-d btn-s" id="edExDlY"><i class="fas fa-trash"></i> Yes</button><button class="btn btn-s btn-o" id="edExDlN" style="color:var(--dn);border-color:#fecaca;">Cancel</button></div></div></div><div class="modal-ft"><button class="btn btn-s btn-o" id="edExDlB" style="color:var(--dn);border-color:#fecaca;margin-right:auto;"><i class="fas fa-trash"></i> Delete</button><button class="btn btn-s btn-o" id="edExCan">Cancel</button><button class="btn btn-s btn-p" id="edExSav"><i class="fas fa-save"></i> Save</button></div></div></div>
 
+<!-- PRINT AREA -->
 <div class="po" id="printArea"></div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import{getFirestore,collection,addDoc,getDocs,onSnapshot,writeBatch,doc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getFirestore,collection,addDoc,getDocs,onSnapshot,writeBatch,doc,setDoc,updateDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import{getAnalytics}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+
 const fc={apiKey:"AIzaSyBo_lE5Awh48zWXMWV4K4xnCPsh0f2Q69E",authDomain:"college-billing.firebaseapp.com",databaseURL:"https://college-billing-default-rtdb.firebaseio.com",projectId:"college-billing",storageBucket:"college-billing.firebasestorage.app",messagingSenderId:"224505038507",appId:"1:224505038507:web:e41570a093bd08829a99ee",measurementId:"G-99NTWQQ28K"};
 const app=initializeApp(fc),db=getFirestore(app),analytics=getAnalytics(app);
 const FEE=3000,CL=['1','2','3','4','5','6','7','8','9','10'];
@@ -268,12 +365,19 @@ const ALL=[
 {adNo:"611",name:"MOHAMMED RAZI",class:"1"},{adNo:"666",name:"MOHAMMED AFSAL",class:"1"},{adNo:"670",name:"JALALUDHEEN K",class:"1"},{adNo:"681",name:"MUHAMMAD RAZI",class:"1"},{adNo:"688",name:"MUHAMMED MUZAMMIL",class:"1"},{adNo:"697",name:"ABDUL JANIS",class:"1"},{adNo:"698",name:"MUHAMMED SHANEED",class:"1"},{adNo:"699",name:"ABDUL WADHOOD",class:"1"},{adNo:"702",name:"AHMMED HASHIM M",class:"1"},{adNo:"703",name:"MOHAMMED HASHIR",class:"1"},{adNo:"706",name:"ABBAS AZNAB M.A",class:"1"},{adNo:"708",name:"MAHAMMED SHAMEEL",class:"1"},{adNo:"709",name:"AMEEN ABDULLA",class:"1"},{adNo:"710",name:"ZULFIKARALI",class:"1"},{adNo:"711",name:"MUHAMMED ANAS M.N",class:"1"},{adNo:"712",name:"ABDULLA M HAKEEM",class:"1"},{adNo:"714",name:"HASSAN SHADDAD UM",class:"1"},{adNo:"717",name:"MOHAMMED SAHL CS",class:"1"},{adNo:"719",name:"MOHAMMAD KHALANDAR ZIYAD",class:"1"},{adNo:"720",name:"ABU THAHIR",class:"1"},{adNo:"723",name:"MUHAMMAD SINAN NP",class:"1"},{adNo:"724",name:"ABDUL RAHMAN MUNZIR",class:"1"},{adNo:"725",name:"MOHAMMED MUZAMMIL P.M",class:"1"},{adNo:"726",name:"MOHAMMED SALIH",class:"1"},{adNo:"738",name:"MUHAMMED SUFAZ P",class:"1"},{adNo:"911",name:"SAYYAD MOHAMMED VASIL",class:"1"},{adNo:"1012",name:"MUHAMMED MIDHLAJ",class:"1"},{adNo:"1013",name:"SHADIN G",class:"1"},{adNo:"1014",name:"MEHAZIN AMAN T",class:"1"},{adNo:"1015",name:"MUHAMMED UNAIS C K",class:"1"}
 ];
 
-let sMap={},allS=[],txns=[],exps=[],edAdNo=null,choiceCb=null;
-function fmt(n){return '\u20B9'+Number(n).toLocaleString('en-IN')}
+let sMap={},allS=[],txns=[],exps=[],edAdNo=null;
+
+// ── UTILITIES ──
+function fmt(n){return '₹'+Number(n).toLocaleString('en-IN')}
 function fmtD(d){var dt=d instanceof Date?d:(d&&d.toDate?d.toDate():new Date(d));return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function fmtDLong(d){var dt=d instanceof Date?d:(d&&d.toDate?d.toDate():new Date(d));return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})}
 function toast(m,t){t=t||'ok';var c=document.getElementById('toastC'),e=document.createElement('div');e.className='tst '+t;e.innerHTML='<i class="fas fa-'+(t==='ok'?'check-circle':'times-circle')+'"></i> '+m;c.appendChild(e);setTimeout(function(){e.remove()},3200)}
 function gP(){var m={};txns.forEach(function(t){if(t.type==='student'&&t.adNo){if(!m[t.adNo])m[t.adNo]=0;m[t.adNo]+=Number(t.amount)||0}});return m}
+function tI(){return txns.reduce(function(s,t){return s+(Number(t.amount)||0)},0)}
+function tE(){return exps.reduce(function(s,e){return s+(Number(e.amount)||0)},0)}
+function tOthI(){return txns.filter(function(t){return t.type==='other'}).reduce(function(s,t){return s+(Number(t.amount)||0)},0)}
 
+// ── NAV ──
 var nI=document.querySelectorAll('.ni[data-section]'),sE=document.querySelectorAll('.sec'),tT=document.getElementById('topTt'),sT={overview:'Overview',addAmount:'Add Amount',expense:'Expense',reports:'Reports',students:'Students',printSection:'Print / Export'};
 function sw(id){nI.forEach(function(n){n.classList.toggle('active',n.dataset.section===id)});sE.forEach(function(s){s.classList.toggle('active',s.id==='sec-'+id)});tT.textContent=sT[id]||id;clSB()}
 nI.forEach(function(n){n.addEventListener('click',function(){sw(n.dataset.section)})});
@@ -281,12 +385,15 @@ var sb=document.getElementById('sidebar'),ov=document.getElementById('sideOv'),m
 function opSB(){sb.classList.add('open');ov.classList.add('show')}function clSB(){sb.classList.remove('open');ov.classList.remove('show')}
 mb.addEventListener('click',opSB);ov.addEventListener('click',clSB);
 
+// ── FIREBASE INIT ──
 async function init(){
   try{
     document.getElementById('initSt').textContent='Loading students...';document.getElementById('initBr').style.width='20%';
-    await ldS();if(!allS.length){document.getElementById('initSt').textContent='Loading 308 students...';document.getElementById('initBr').style.width='40%';await bkLd()}
+    await ldS();
+    if(!allS.length){document.getElementById('initSt').textContent='Loading students...';document.getElementById('initBr').style.width='40%';await bkLd()}
     document.getElementById('initSt').textContent='Syncing...';document.getElementById('initBr').style.width='60%';
-    sRT();document.getElementById('initSt').textContent='Rendering...';document.getElementById('initBr').style.width='80%';
+    sRT();
+    document.getElementById('initSt').textContent='Rendering...';document.getElementById('initBr').style.width='80%';
     rSt();uCt();pSel();
     document.getElementById('initBr').style.width='100%';document.getElementById('initSt').textContent='Ready!';
     setTimeout(function(){document.getElementById('initOv').classList.add('hide')},500);
@@ -299,30 +406,26 @@ function sRT(){
   onSnapshot(collection(db,'transactions'),function(s){txns=[];s.forEach(function(d){txns.push({id:d.id,...d.data()})});txns.sort(function(a,b){var da=a.date instanceof Date?a.date:(a.date&&a.date.toDate?a.date.toDate():new Date(a.date)),db2=b.date instanceof Date?b.date:(b.date&&b.date.toDate?b.date.toDate():new Date(b.date));return db2-da});uDsh()});
   onSnapshot(collection(db,'expenses'),function(s){exps=[];s.forEach(function(d){exps.push({id:d.id,...d.data()})});exps.sort(function(a,b){var da=a.date instanceof Date?a.date:(a.date&&a.date.toDate?a.date.toDate():new Date(a.date)),db2=b.date instanceof Date?b.date:(b.date&&b.date.toDate?b.date.toDate():new Date(b.date));return db2-da});uDsh()});
 }
-function tI(){return txns.reduce(function(s,t){return s+(Number(t.amount)||0)},0)}
-function tE(){return exps.reduce(function(s,e){return s+(Number(e.amount)||0)},0)}
-function tBal(){return tI()-tE()}
-function cTot(){var m={};txns.forEach(function(t){if(t.type==='student'&&t.class){var c=String(t.class);m[c]=(m[c]||0)+(Number(t.amount)||0)}});return m}
-function tOthI(){return txns.filter(function(t){return t.type==='other'}).reduce(function(s,t){return s+(Number(t.amount)||0)},0)}
 
+// ── DASHBOARD ──
 function uDsh(){
-  var inc=tI(),exp=tE(),bal=tBal(),ct=cTot();
+  var inc=tI(),exp=tE(),bal=inc-exp,ct=cTot();
   document.getElementById('ovInc').textContent=fmt(inc);document.getElementById('ovExp').textContent=fmt(exp);
   var bv=document.getElementById('ovBal');bv.textContent=fmt(bal);bv.style.color=bal>=0?'var(--pd)':'var(--dn)';
   document.getElementById('rpInc').textContent=fmt(inc);document.getElementById('rpExp').textContent=fmt(exp);
   var rb=document.getElementById('rpBal');rb.textContent=fmt(bal);rb.style.color=bal>=0?'var(--pd)':'var(--dn)';
   var lx=document.getElementById('ovLtx'),le=document.getElementById('ovLE');
-  if(!txns.length){lx.innerHTML='';le.style.display='block'}else{le.style.display='none';lx.innerHTML=txns.slice(0,5).map(function(t){return '<tr><td>'+fmtD(t.date)+'</td><td>'+(t.name||'—')+'</td><td><span class="bdg bdg-'+t.type+'">'+(t.type==='student'?'Student':'Other')+'</span></td><td style="font-weight:700;color:var(--it);">+'+fmt(t.amount)+'</td></tr>'}).join('')}
+  if(!txns.length){lx.innerHTML='';le.style.display='block'}else{le.style.display='none';lx.innerHTML=txns.slice(0,5).map(function(t){return '<tr><td>'+fmtD(t.date)+'</td><td>'+(t.name||'—')+'</td><td><span class="bdg bdg-'+(t.type==='student'?'s':'o')+'">'+(t.type==='student'?'Student':'Other')+'</span></td><td style="font-weight:700;color:var(--it);">+'+fmt(t.amount)+'</td></tr>'}).join('')}
   rBars('ovCB','ovCE',ct);rBars('rpCB','rpCE',ct);rTbls();rSt(document.getElementById('stSrch').value.trim());
 }
+function cTot(){var m={};txns.forEach(function(t){if(t.type==='student'&&t.class){var c=String(t.class);m[c]=(m[c]||0)+(Number(t.amount)||0)}});return m}
 function rBars(cid,eid,ct){var c=document.getElementById(cid),e=document.getElementById(eid),v=Object.values(ct),mx=v.length?Math.max(...v):1;if(!v.length){c.innerHTML='';e.style.display='block';return}e.style.display='none';c.innerHTML=CL.map(function(cl){var val=ct[cl]||0,pct=mx>0?(val/mx*100):0;return '<div class="cbi"><div class="cbll">Class '+cl+'</div><div class="cbtk"><div class="cbfk '+(val===0?'empty':'')+'" style="width:'+Math.max(pct,val>0?8:0)+'%;">'+(val>0?'<span>'+fmt(val)+'</span>':'')+'</div></div></div>'}).join('')}
 function rTbls(){
   var rt=document.getElementById('rpTx'),re=document.getElementById('rpTE');
-  if(!txns.length){rt.innerHTML='';re.style.display='block'}else{re.style.display='none';rt.innerHTML=txns.map(function(t){return '<tr><td>'+fmtD(t.date)+'</td><td>'+(t.name||'—')+(t.adNo?' <span class="tsm tmut">('+t.adNo+')</span>':'')+'</td><td><span class="bdg bdg-'+t.type+'">'+(t.type==='student'?'Student':'Other')+'</span></td><td style="font-weight:700;color:var(--it);">+'+fmt(t.amount)+'</td><td class="actcell"><button class="bico ed" onclick="window._etx(\''+t.id+'\')" title="Edit"><i class="fas fa-pen"></i></button></td></tr>'}).join('')}
+  if(!txns.length){rt.innerHTML='';re.style.display='block'}else{re.style.display='none';rt.innerHTML=txns.map(function(t){return '<tr><td>'+fmtD(t.date)+'</td><td>'+(t.name||'—')+(t.adNo?' <span class="tsm tmut">('+t.adNo+')</span>':'')+'</td><td><span class="bdg bdg-'+(t.type==='student'?'s':'o')+'">'+(t.type==='student'?'Student':'Other')+'</span></td><td style="font-weight:700;color:var(--it);">+'+fmt(t.amount)+'</td><td class="actcell"><button class="bico ed" onclick="window._etx(\''+t.id+'\')" title="Edit"><i class="fas fa-pen"></i></button></td></tr>'}).join('')}
   var et=document.getElementById('rpEx'),ee=document.getElementById('rpEE');
   if(!exps.length){et.innerHTML='';ee.style.display='block'}else{ee.style.display='none';et.innerHTML=exps.map(function(e){return '<tr><td>'+fmtD(e.date)+'</td><td style="font-weight:600;">'+(e.reason||'—')+'</td><td class="tsm tmut">'+(e.description||'—')+'</td><td style="font-weight:700;color:var(--et);">-'+fmt(e.amount)+'</td><td class="actcell"><button class="bico ed" style="background:#fef2f2;color:#dc2626;border-color:#fecaca;" onclick="window._eex(\''+e.id+'\')" title="Edit"><i class="fas fa-pen"></i></button></td></tr>'}).join('')}
 }
-
 function rSt(filter){
   filter=filter||'';var tb=document.getElementById('stTbl'),em=document.getElementById('stEm'),pm=gP();
   var fl=filter?allS.filter(function(s){return String(s.adNo).includes(filter)||s.name.toLowerCase().includes(filter.toLowerCase())||String(s.class).includes(filter)}):allS;
@@ -330,17 +433,17 @@ function rSt(filter){
   if(!fl.length){tb.innerHTML='';em.style.display='block';return}em.style.display='none';
   var sorted=[...fl].sort(function(a,b){var ci=CL.indexOf(String(a.class)),cj=CL.indexOf(String(b.class));if(ci!==cj)return ci-cj;return Number(a.adNo)-Number(b.adNo)});
   tb.innerHTML=sorted.map(function(s){var paid=pm[s.adNo]||0,due=FEE-paid,st,bg;if(paid>=FEE){st='Paid';bg='bdg-p'}else if(paid>0){st='Partial';bg='bdg-pa'}else{st='Unpaid';bg='bdg-u'}
-  return '<tr><td style="font-weight:700;">'+s.adNo+'</td><td>'+s.name+'</td><td><span class="bdg bdg-s">Class '+s.class+'</span></td><td style="font-weight:700;">'+fmt(paid)+'</td><td><span class="'+bg+'">'+st+(paid>0&&paid<FEE?' ('+fmt(due)+')':'')+'</span></td><td class="actcell"><button class="bico ed" onclick="window._es(\''+s.adNo+'\')" title="Edit"><i class="fas fa-pen"></i></button><button class="bico dl" onclick="window._cd(\''+s.adNo+'\')" title="Delete"><i class="fas fa-trash"></i></button></td></tr>'}).join('');
+  return '<tr><td style="font-weight:700;">'+s.adNo+'</td><td>'+s.name+'</td><td><span class="bdg bdg-s">Class '+s.class+'</span></td><td style="font-weight:700;">'+fmt(paid)+'</td><td><span class="bdg '+bg+'">'+st+(paid>0&&paid<FEE?' ('+fmt(due)+')':'')+'</span></td><td class="actcell"><button class="bico ed" onclick="window._es(\''+s.adNo+'\')" title="Edit"><i class="fas fa-pen"></i></button><button class="bico dl" onclick="window._cd(\''+s.adNo+'\')" title="Delete"><i class="fas fa-trash"></i></button></td></tr>'}).join('');
 }
 document.getElementById('stSrch').addEventListener('input',function(){rSt(this.value.trim())});
 function uCt(){document.getElementById('scBdg').textContent=allS.length}
-function pSel(){var s=document.getElementById('prSel');s.innerHTML='<option value="">Select Class</option>';CL.forEach(function(c){var n=allS.filter(function(x){return String(x.class)===c}).length;s.innerHTML+='<option value="'+c+'">Class '+c+' ('+n+')</option>'})}
+function pSel(){var s=document.getElementById('prSel');s.innerHTML='<option value="">— Select Class —</option>';CL.forEach(function(c){var n=allS.filter(function(x){return String(x.class)===c}).length;s.innerHTML+='<option value="'+c+'">Class '+c+' ('+n+' students)</option>'})}
 
-/* Modal helpers */
+// ── MODALS ──
 function openMo(id){document.getElementById(id).classList.add('show')}
 function closeMo(id){document.getElementById(id).classList.remove('show')}
 
-/* Student Edit */
+// Student Edit/Delete
 function openEs(adNo){var s=sMap[adNo];if(!s)return;edAdNo=adNo;document.getElementById('edStAd').value=s.adNo;document.getElementById('edStNm').value=s.name;document.getElementById('edStCl').value=String(s.class);document.getElementById('edStDl').style.display='none';openMo('edStMo');setTimeout(function(){document.getElementById('edStNm').focus()},100)}
 function closeEs(){closeMo('edStMo');edAdNo=null}
 window._es=function(a){openEs(a)};
@@ -349,25 +452,28 @@ document.getElementById('edStX').addEventListener('click',closeEs);document.getE
 document.getElementById('edStMo').addEventListener('click',function(e){if(e.target===this)closeEs()});
 document.getElementById('edStSav').addEventListener('click',async function(){
   if(!edAdNo)return;var nn=document.getElementById('edStNm').value.trim(),nc=document.getElementById('edStCl').value;if(!nn){toast('Name required','er');return}
-  var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';try{await updateDoc(doc(db,'students',edAdNo),{name:nn,class:nc});var s=sMap[edAdNo];if(s){s.name=nn;s.class=nc}var ai=allS.find(function(x){return String(x.adNo)===edAdNo});if(ai){ai.name=nn;ai.class=nc}txns.forEach(function(t){if(t.adNo===edAdNo){t.name=nn;t.class=nc}});rSt(document.getElementById('stSrch').value.trim());uCt();pSel();toast('Student updated');closeEs()}catch(e){toast('Error: '+e.message,'er')}b.disabled=false;b.innerHTML='<i class="fas fa-save"></i> Save'});
+  var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';
+  try{await updateDoc(doc(db,'students',edAdNo),{name:nn,class:nc});var s=sMap[edAdNo];if(s){s.name=nn;s.class=nc}var ai=allS.find(function(x){return String(x.adNo)===edAdNo});if(ai){ai.name=nn;ai.class=nc}txns.forEach(function(t){if(t.adNo===edAdNo){t.name=nn;t.class=nc}});rSt(document.getElementById('stSrch').value.trim());uCt();pSel();toast('Student updated');closeEs()}catch(e){toast('Error: '+e.message,'er')}
+  b.disabled=false;b.innerHTML='<i class="fas fa-save"></i> Save'});
 document.getElementById('edStDlB').addEventListener('click',function(){document.getElementById('edStDl').style.display='block'});
 document.getElementById('edStDlY').addEventListener('click',async function(){
-  if(!edAdNo)return;var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';try{await deleteDoc(doc(db,'students',edAdNo));delete sMap[edAdNo];allS=allS.filter(function(s){return String(s.adNo)!==edAdNo});rSt(document.getElementById('stSrch').value.trim());uCt();pSel();toast('Student deleted');closeEs()}catch(e){toast('Error: '+e.message,'er')}b.disabled=false;b.innerHTML='<i class="fas fa-trash"></i> Yes, Delete'});
+  if(!edAdNo)return;var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';
+  try{await deleteDoc(doc(db,'students',edAdNo));delete sMap[edAdNo];allS=allS.filter(function(s){return String(s.adNo)!==edAdNo});rSt(document.getElementById('stSrch').value.trim());uCt();pSel();toast('Student deleted');closeEs()}catch(e){toast('Error: '+e.message,'er')}
+  b.disabled=false;b.innerHTML='<i class="fas fa-trash"></i> Yes, Delete'});
 
-/* Add Student */
+// Add Student
 document.getElementById('addStuBtn').addEventListener('click',function(){document.getElementById('newStAd').value='';document.getElementById('newStNm').value='';document.getElementById('newStCl').value='1';openMo('addStuMo');setTimeout(function(){document.getElementById('newStAd').focus()},100)});
 document.getElementById('addStuX').addEventListener('click',function(){closeMo('addStuMo')});
 document.getElementById('addStuCan').addEventListener('click',function(){closeMo('addStuMo')});
 document.getElementById('addStuMo').addEventListener('click',function(e){if(e.target===this)closeMo('addStuMo')});
 document.getElementById('addStuSav').addEventListener('click',async function(){
   var ad=document.getElementById('newStAd').value.trim(),nm=document.getElementById('newStNm').value.trim(),cl=document.getElementById('newStCl').value;
-  if(!ad){toast('AD No required','er');return}if(!nm){toast('Name required','er');return}
-  if(sMap[ad]){toast('AD No already exists','er');return}
+  if(!ad){toast('AD No required','er');return}if(!nm){toast('Name required','er');return}if(sMap[ad]){toast('AD No already exists','er');return}
   var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span> Adding...';
-  try{await setDoc(doc(db,'students',ad),{adNo:ad,name:nm,class:cl});sMap[ad]={adNo:ad,name:nm,class:cl};allS.push({adNo:ad,name:nm,class:cl});rSt(document.getElementById('stSrch').value.trim());uCt();pSel();toast('Student added successfully');closeMo('addStuMo')}catch(e){toast('Error: '+e.message,'er')}b.disabled=false;b.innerHTML='<i class="fas fa-plus"></i> Add Student'
-});
+  try{await setDoc(doc(db,'students',ad),{adNo:ad,name:nm,class:cl});sMap[ad]={adNo:ad,name:nm,class:cl};allS.push({adNo:ad,name:nm,class:cl});rSt(document.getElementById('stSrch').value.trim());uCt();pSel();toast('Student added successfully');closeMo('addStuMo')}catch(e){toast('Error: '+e.message,'er')}
+  b.disabled=false;b.innerHTML='<i class="fas fa-plus"></i> Add Student'});
 
-/* Transaction Edit */
+// Transaction Edit
 var edTxId=null;
 window._etx=function(id){var t=txns.find(function(x){return x.id===id});if(!t)return;edTxId=id;document.getElementById('edTxNm').value=t.name||'';document.getElementById('edTxAmt').value=t.amount||'';document.getElementById('edTxDl').style.display='none';openMo('edTxMo')};
 document.getElementById('edTxX').addEventListener('click',function(){closeMo('edTxMo');edTxId=null});
@@ -377,12 +483,16 @@ document.getElementById('edTxMo').addEventListener('click',function(e){if(e.targ
 document.getElementById('edTxSav').addEventListener('click',async function(){
   if(!edTxId)return;var nm=document.getElementById('edTxNm').value.trim(),am=Number(document.getElementById('edTxAmt').value);
   if(!nm){toast('Name required','er');return}if(!am||am<=0){toast('Valid amount required','er');return}
-  var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';try{await updateDoc(doc(db,'transactions',edTxId),{name:nm,amount:am});var t=txns.find(function(x){return x.id===edTxId});if(t){t.name=nm;t.amount=am}uDsh();toast('Transaction updated');closeMo('edTxMo');edTxId=null}catch(e){toast('Error: '+e.message,'er')}b.disabled=false;b.innerHTML='<i class="fas fa-save"></i> Save'});
+  var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';
+  try{await updateDoc(doc(db,'transactions',edTxId),{name:nm,amount:am});var t=txns.find(function(x){return x.id===edTxId});if(t){t.name=nm;t.amount=am}uDsh();toast('Transaction updated');closeMo('edTxMo');edTxId=null}catch(e){toast('Error: '+e.message,'er')}
+  b.disabled=false;b.innerHTML='<i class="fas fa-save"></i> Save'});
 document.getElementById('edTxDlB').addEventListener('click',function(){document.getElementById('edTxDl').style.display='block'});
 document.getElementById('edTxDlY').addEventListener('click',async function(){
-  if(!edTxId)return;var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';try{await deleteDoc(doc(db,'transactions',edTxId));txns=txns.filter(function(x){return x.id!==edTxId});uDsh();toast('Transaction deleted');closeMo('edTxMo');edTxId=null}catch(e){toast('Error: '+e.message,'er')}b.disabled=false;b.innerHTML='<i class="fas fa-trash"></i> Yes'});
+  if(!edTxId)return;var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';
+  try{await deleteDoc(doc(db,'transactions',edTxId));txns=txns.filter(function(x){return x.id!==edTxId});uDsh();toast('Transaction deleted');closeMo('edTxMo');edTxId=null}catch(e){toast('Error: '+e.message,'er')}
+  b.disabled=false;b.innerHTML='<i class="fas fa-trash"></i> Yes'});
 
-/* Expense Edit */
+// Expense Edit
 var edExId=null;
 window._eex=function(id){var e=exps.find(function(x){return x.id===id});if(!e)return;edExId=id;document.getElementById('edExAmt').value=e.amount||'';document.getElementById('edExRea').value=e.reason||'';document.getElementById('edExDesc').value=e.description||'';document.getElementById('edExDl').style.display='none';openMo('edExMo')};
 document.getElementById('edExX').addEventListener('click',function(){closeMo('edExMo');edExId=null});
@@ -392,12 +502,16 @@ document.getElementById('edExMo').addEventListener('click',function(e){if(e.targ
 document.getElementById('edExSav').addEventListener('click',async function(){
   if(!edExId)return;var am=Number(document.getElementById('edExAmt').value),re=document.getElementById('edExRea').value.trim(),de=document.getElementById('edExDesc').value.trim();
   if(!am||am<=0){toast('Valid amount required','er');return}if(!re){toast('Reason required','er');return}
-  var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';try{await updateDoc(doc(db,'expenses',edExId),{amount:am,reason:re,description:de});var e=exps.find(function(x){return x.id===edExId});if(e){e.amount=am;e.reason=re;e.description=de}uDsh();toast('Expense updated');closeMo('edExMo');edExId=null}catch(e){toast('Error: '+e.message,'er')}b.disabled=false;b.innerHTML='<i class="fas fa-save"></i> Save'});
+  var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';
+  try{await updateDoc(doc(db,'expenses',edExId),{amount:am,reason:re,description:de});var e=exps.find(function(x){return x.id===edExId});if(e){e.amount=am;e.reason=re;e.description=de}uDsh();toast('Expense updated');closeMo('edExMo');edExId=null}catch(e){toast('Error: '+e.message,'er')}
+  b.disabled=false;b.innerHTML='<i class="fas fa-save"></i> Save'});
 document.getElementById('edExDlB').addEventListener('click',function(){document.getElementById('edExDl').style.display='block'});
 document.getElementById('edExDlY').addEventListener('click',async function(){
-  if(!edExId)return;var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';try{await deleteDoc(doc(db,'expenses',edExId));exps=exps.filter(function(x){return x.id!==edExId});uDsh();toast('Expense deleted');closeMo('edExMo');edExId=null}catch(e){toast('Error: '+e.message,'er')}b.disabled=false;b.innerHTML='<i class="fas fa-trash"></i> Yes'});
+  if(!edExId)return;var b=this;b.disabled=true;b.innerHTML='<span class="spn"></span>';
+  try{await deleteDoc(doc(db,'expenses',edExId));exps=exps.filter(function(x){return x.id!==edExId});uDsh();toast('Expense deleted');closeMo('edExMo');edExId=null}catch(e){toast('Error: '+e.message,'er')}
+  b.disabled=false;b.innerHTML='<i class="fas fa-trash"></i> Yes'});
 
-/* Add Amount */
+// Add Amount
 document.querySelectorAll('input[name="aT"]').forEach(function(r){r.addEventListener('change',function(){var isS=document.getElementById('aTS').checked;document.getElementById('aSF').style.display=isS?'block':'none';document.getElementById('aOF').style.display=isS?'none':'block';document.getElementById('aSI').classList.remove('show');document.getElementById('aSNF').classList.remove('show');document.getElementById('aFN').style.display='none';document.getElementById('aAd').value='';document.getElementById('aON').value='';document.getElementById('aAI').value=isS?'3000':''})});
 var aSD=null;
 document.getElementById('aAd').addEventListener('input',function(){var ad=this.value.trim();document.getElementById('aSI').classList.remove('show');document.getElementById('aSNF').classList.remove('show');document.getElementById('aFN').style.display='none';aSD=null;if(!ad)return;var s=sMap[ad];if(s){aSD=s;document.getElementById('aSN').textContent=s.name;document.getElementById('aSC').textContent='Class '+s.class;var p=gP()[ad]||0,d=FEE-p;document.getElementById('aSP').textContent=fmt(p)+(d>0?' (Due: '+fmt(d)+')':' (Fully Paid)');document.getElementById('aSI').classList.add('show');document.getElementById('aFN').style.display='flex';document.getElementById('aAI').value=d>0?Math.min(3000,d):3000}else{document.getElementById('aSNF').classList.add('show')}});
@@ -413,79 +527,235 @@ document.getElementById('eAB').addEventListener('click',async function(){
   try{await addDoc(collection(db,'expenses'),{amount:amount,reason:reason,description:document.getElementById('eDe').value.trim(),date:new Date()});toast('Expense added successfully');document.getElementById('eAm').value='';document.getElementById('eRe').value='';document.getElementById('eDe').value=''}catch(e){toast('Error: '+e.message,'er')}
 });
 
-/* Print/Export Choice */
-function showChoice(title,cb){choiceCb=cb;document.getElementById('choiceTi').innerHTML='<i class="fas fa-file-export" style="color:var(--p);margin-right:6px;"></i> '+title;openMo('choiceMo')}
-document.getElementById('choiceX').addEventListener('click',function(){closeMo('choiceMo');choiceCb=null});
-document.getElementById('choiceMo').addEventListener('click',function(e){if(e.target===this){closeMo('choiceMo');choiceCb=null}});
+// ══════════════════════════════════════
+//  OFFICIAL PRINT TEMPLATES
+// ══════════════════════════════════════
+var TODAY = new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
 
-document.getElementById('choicePr').addEventListener('click',function(){closeMo('choiceMo');if(choiceCb)choiceCb('print')});
-document.getElementById('choiceCsv').addEventListener('click',function(){closeMo('choiceMo');if(choiceCb)choiceCb('csv')});
+// Shared letterhead
+function letterhead(reportTitle){
+  return `<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0;padding-bottom:10px;border-bottom:3px solid #0f766e;">
+    <div>
+      <div style="font-size:20px;font-weight:900;color:#042f2e;letter-spacing:-.3px;">Malik Deenar Islamic Academy</div>
+      <div style="font-size:11px;color:#065f46;font-weight:600;margin-top:2px;">Academic Development Fund (ADF)</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:14px;font-weight:800;color:#0f766e;">${reportTitle}</div>
+      <div style="font-size:10px;color:#6b7280;margin-top:2px;">Date: ${TODAY}</div>
+    </div>
+  </div>
+  <div style="height:3px;background:linear-gradient(90deg,#14b8a6,#059669,#f0fdfa);margin-bottom:16px;border-radius:0 0 2px 2px;"></div>`;
+}
 
-function dlCSV(filename,rows){var csv='\uFEFF';rows.forEach(function(r){csv+=r.join(',')+'\n'});var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
+// Shared table styles as a function
+function TH(){return 'padding:5px 7px;border:1px solid #d1fae5;font-size:8.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#065f46;background:#f0fdfa;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact;'}
+function TD(){return 'padding:5px 7px;border:1px solid #e5e7eb;font-size:9px;vertical-align:middle;'}
+function TDr(){return TD()+'text-align:right;font-weight:700;'}
 
+// Status badge inline
+function stBadge(st){
+  if(st==='PAID')return '<span style="background:#dcfce7;color:#15803d;font-weight:800;font-size:8px;padding:2px 7px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">PAID</span>';
+  if(st==='PARTIAL')return '<span style="background:#fef9c3;color:#a16207;font-weight:800;font-size:8px;padding:2px 7px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">PARTIAL</span>';
+  return '<span style="background:#fee2e2;color:#dc2626;font-weight:800;font-size:8px;padding:2px 7px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">UNPAID</span>';
+}
+
+// Summary row strip
+function summaryStrip(items){
+  return '<div style="display:flex;gap:10px;margin:12px 0;flex-wrap:wrap;">'+items.map(function(it){
+    return '<div style="flex:1;min-width:100px;background:'+it.bg+';border:1px solid '+it.br+';border-radius:6px;padding:10px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:'+it.tc+';text-transform:uppercase;letter-spacing:.5px;">'+it.label+'</div><div style="font-size:16px;font-weight:900;color:'+it.vc+';margin-top:3px;">'+it.value+'</div></div>'
+  }).join('')+'</div>';
+}
+
+// ── REPORT 1: EXPENSE REPORT ──
+function buildExpenseReport(){
+  var total=tE();
+  var h='<div style="font-family:\'Plus Jakarta Sans\',sans-serif;padding:14px 16px;max-width:800px;">'+letterhead('Expense Report');
+  h+=summaryStrip([
+    {label:'Total Expenses',value:fmt(total),bg:'#fef2f2',br:'#fecaca',tc:'#991b1b',vc:'#dc2626'},
+    {label:'No. of Entries',value:exps.length,bg:'#f8fafc',br:'#e2e8f0',tc:'#64748b',vc:'#334155'}
+  ]);
+  h+='<table style="width:100%;border-collapse:collapse;margin-top:8px;"><thead><tr>';
+  h+='<th style="'+TH()+'width:30px;">#</th>';
+  h+='<th style="'+TH()+'">Date</th>';
+  h+='<th style="'+TH()+'">Reason</th>';
+  h+='<th style="'+TH()+'">Description</th>';
+  h+='<th style="'+TH()+'text-align:right;">Amount</th>';
+  h+='</tr></thead><tbody>';
+  if(exps.length){
+    exps.forEach(function(e,i){
+      var bg=i%2===0?'#fff':'#f8fafc';
+      h+='<tr style="background:'+bg+';-webkit-print-color-adjust:exact;print-color-adjust:exact;">';
+      h+='<td style="'+TD()+'color:#9ca3af;text-align:center;">'+(i+1)+'</td>';
+      h+='<td style="'+TD()+'">'+fmtD(e.date)+'</td>';
+      h+='<td style="'+TD()+'font-weight:700;">'+(e.reason||'—')+'</td>';
+      h+='<td style="'+TD()+'color:#6b7280;">'+(e.description||'—')+'</td>';
+      h+='<td style="'+TDr()+'color:#dc2626;">'+fmt(e.amount)+'</td>';
+      h+='</tr>';
+    });
+  }else{h+='<tr><td colspan="5" style="'+TD()+'text-align:center;color:#9ca3af;padding:20px;">No expenses recorded</td></tr>'}
+  h+='<tr style="background:#fef2f2;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><td colspan="4" style="'+TD()+'font-weight:900;color:#991b1b;">GRAND TOTAL</td><td style="'+TDr()+'font-size:13px;color:#dc2626;">'+fmt(total)+'</td></tr>';
+  h+='</tbody></table>';
+  h+='<div style="margin-top:20px;border-top:1px solid #e5e7eb;padding-top:10px;display:flex;justify-content:flex-end;font-size:9px;color:#9ca3af;">Report generated: '+TODAY+'</div>';
+  h+='</div>';
+  return h;
+}
+
+// ── REPORT 2: CLASS-WISE INCOME REPORT ──
+function buildClasswiseIncomeReport(){
+  var pm=gP(),oI=tOthI(),sI=tI()-oI,total=tI(),exp=tE(),bal=total-exp;
+  var h='<div style="font-family:\'Plus Jakarta Sans\',sans-serif;padding:14px 16px;max-width:800px;">'+letterhead('Class-wise Income Report');
+  h+=summaryStrip([
+    {label:'Student Income',value:fmt(sI),bg:'#ecfdf5',br:'#a7f3d0',tc:'#065f46',vc:'#059669'},
+    {label:'Other Income',value:fmt(oI),bg:'#fffbeb',br:'#fde68a',tc:'#92400e',vc:'#d97706'},
+    {label:'Total Income',value:fmt(total),bg:'#f0fdfa',br:'#99f6e4',tc:'#0f766e',vc:'#0f766e'},
+    {label:'Total Expense',value:fmt(exp),bg:'#fef2f2',br:'#fecaca',tc:'#991b1b',vc:'#dc2626'},
+    {label:'Net Balance',value:fmt(bal),bg:bal>=0?'#f0fdf4':'#fef2f2',br:bal>=0?'#bbf7d0':'#fecaca',tc:bal>=0?'#15803d':'#991b1b',vc:bal>=0?'#16a34a':'#dc2626'}
+  ]);
+  h+='<table style="width:100%;border-collapse:collapse;margin-top:8px;"><thead><tr>';
+  h+='<th style="'+TH()+'">Class</th>';
+  h+='<th style="'+TH()+'text-align:center;">Students</th>';
+  h+='<th style="'+TH()+'text-align:right;">Expected (₹3000 each)</th>';
+  h+='<th style="'+TH()+'text-align:right;">Collected</th>';
+  h+='<th style="'+TH()+'text-align:right;">Pending</th>';
+  h+='<th style="'+TH()+'text-align:center;">%</th>';
+  h+='</tr></thead><tbody>';
+  var gEx=0,gCol=0,gPend=0,gStu=0;
+  CL.forEach(function(c,i){
+    var cs=allS.filter(function(s){return String(s.class)===c}),ex=cs.length*FEE,co=0;
+    cs.forEach(function(s){co+=(pm[s.adNo]||0)});
+    var pn=ex-co,pct=ex>0?Math.round(co/ex*100):0;
+    gEx+=ex;gCol+=co;gPend+=pn;gStu+=cs.length;
+    var bg=i%2===0?'#fff':'#f8fafc';
+    h+='<tr style="background:'+bg+';-webkit-print-color-adjust:exact;print-color-adjust:exact;">';
+    h+='<td style="'+TD()+'font-weight:800;">Class '+c+'</td>';
+    h+='<td style="'+TD()+'text-align:center;">'+cs.length+'</td>';
+    h+='<td style="'+TDr()+'">'+fmt(ex)+'</td>';
+    h+='<td style="'+TDr()+'color:#065f46;">'+fmt(co)+'</td>';
+    h+='<td style="'+TDr()+'color:'+(pn>0?'#dc2626':'#065f46')+';">'+fmt(pn)+'</td>';
+    h+='<td style="'+TD()+'text-align:center;"><span style="font-size:10px;font-weight:800;color:'+(pct>=100?'#16a34a':pct>50?'#d97706':'#dc2626')+'">'+pct+'%</span></td>';
+    h+='</tr>';
+  });
+  var gPct=gEx>0?Math.round(gCol/gEx*100):0;
+  h+='<tr style="background:#f0fdfa;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-top:2px solid #0f766e;">';
+  h+='<td style="'+TD()+'font-weight:900;color:#065f46;">TOTAL</td>';
+  h+='<td style="'+TD()+'text-align:center;font-weight:900;">'+gStu+'</td>';
+  h+='<td style="'+TDr()+'font-weight:900;">'+fmt(gEx)+'</td>';
+  h+='<td style="'+TDr()+'color:#065f46;font-weight:900;">'+fmt(gCol)+'</td>';
+  h+='<td style="'+TDr()+'color:'+(gPend>0?'#dc2626':'#065f46')+';font-weight:900;">'+fmt(gPend)+'</td>';
+  h+='<td style="'+TD()+'text-align:center;font-weight:900;">'+gPct+'%</td>';
+  h+='</tr>';
+  // Other income row
+  if(oI>0){
+    var oTxns=txns.filter(function(t){return t.type==='other'});
+    h+='</tbody></table>';
+    h+='<div style="margin-top:16px;font-size:11px;font-weight:800;color:#92400e;">Other Income</div>';
+    h+='<table style="width:100%;border-collapse:collapse;margin-top:6px;"><thead><tr><th style="'+TH()+'">#</th><th style="'+TH()+'">Date</th><th style="'+TH()+'">Name</th><th style="'+TH()+'text-align:right;">Amount</th></tr></thead><tbody>';
+    oTxns.forEach(function(t,i){var bg=i%2===0?'#fff':'#fffbeb';h+='<tr style="background:'+bg+';-webkit-print-color-adjust:exact;print-color-adjust:exact;"><td style="'+TD()+'text-align:center;color:#9ca3af;">'+(i+1)+'</td><td style="'+TD()+'">'+fmtD(t.date)+'</td><td style="'+TD()+'">'+(t.name||'—')+'</td><td style="'+TDr()+'color:#d97706;">'+fmt(t.amount)+'</td></tr>'});
+    h+='<tr style="background:#fffbeb;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><td colspan="3" style="'+TD()+'font-weight:900;color:#92400e;">OTHER TOTAL</td><td style="'+TDr()+'color:#d97706;font-size:12px;">'+fmt(oI)+'</td></tr>';
+    h+='</tbody></table>';
+  }else{h+='</tbody></table>'}
+  h+='<div style="margin-top:20px;border-top:1px solid #e5e7eb;padding-top:10px;display:flex;justify-content:flex-end;font-size:9px;color:#9ca3af;">Report generated: '+TODAY+'</div>';
+  h+='</div>';
+  return h;
+}
+
+// ── REPORT 3: ALL CLASSES STUDENT STATUS (1 class per page) ──
+function buildOneClassPage(c){
+  var cs=allS.filter(function(s){return String(s.class)===c}).sort(function(a,b){return Number(a.adNo)-Number(b.adNo)});
+  var pm=gP(),co=0,pc=0,pa=0,uc=0;
+  cs.forEach(function(s){var p=pm[s.adNo]||0;co+=p;if(p>=FEE)pc++;else if(p>0)pa++;else uc++});
+  var ex=cs.length*FEE,pn=ex-co,pct=ex>0?Math.round(co/ex*100):0;
+  var h='<div style="font-family:\'Plus Jakarta Sans\',sans-serif;padding:14px 16px;">'+letterhead('Class '+c+' — Student Payment Status');
+  // Class summary
+  h+='<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">';
+  h+='<div style="flex:1;min-width:80px;background:#f0fdfa;border:1px solid #a7f3d0;border-radius:6px;padding:8px 12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:#065f46;text-transform:uppercase;">Total Students</div><div style="font-size:20px;font-weight:900;color:#042f2e;">'+cs.length+'</div></div>';
+  h+='<div style="flex:1;min-width:80px;background:#dcfce7;border:1px solid #86efac;border-radius:6px;padding:8px 12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:#15803d;text-transform:uppercase;">Paid</div><div style="font-size:20px;font-weight:900;color:#16a34a;">'+pc+'</div></div>';
+  h+='<div style="flex:1;min-width:80px;background:#fef9c3;border:1px solid #fde047;border-radius:6px;padding:8px 12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:#a16207;text-transform:uppercase;">Partial</div><div style="font-size:20px;font-weight:900;color:#d97706;">'+pa+'</div></div>';
+  h+='<div style="flex:1;min-width:80px;background:#fee2e2;border:1px solid #fca5a5;border-radius:6px;padding:8px 12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:#991b1b;text-transform:uppercase;">Unpaid</div><div style="font-size:20px;font-weight:900;color:#dc2626;">'+uc+'</div></div>';
+  h+='<div style="flex:1;min-width:100px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;padding:8px 12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:#065f46;text-transform:uppercase;">Collected</div><div style="font-size:14px;font-weight:900;color:#059669;">'+fmt(co)+'</div></div>';
+  h+='<div style="flex:1;min-width:100px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:8px 12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:#991b1b;text-transform:uppercase;">Pending</div><div style="font-size:14px;font-weight:900;color:#dc2626;">'+fmt(pn)+'</div></div>';
+  h+='<div style="flex:1;min-width:60px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:6px;padding:8px 12px;text-align:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="font-size:8px;font-weight:700;color:#0f766e;text-transform:uppercase;">Progress</div><div style="font-size:18px;font-weight:900;color:#0f766e;">'+pct+'%</div></div>';
+  h+='</div>';
+  // Table
+  h+='<table style="width:100%;border-collapse:collapse;"><thead><tr>';
+  h+='<th style="'+TH()+'width:24px;">#</th>';
+  h+='<th style="'+TH()+'width:55px;">AD No</th>';
+  h+='<th style="'+TH()+'">Name</th>';
+  h+='<th style="'+TH()+'text-align:right;width:70px;">Paid</th>';
+  h+='<th style="'+TH()+'text-align:right;width:70px;">Due</th>';
+  h+='<th style="'+TH()+'text-align:center;width:65px;">Status</th>';
+  h+='</tr></thead><tbody>';
+  cs.forEach(function(s,i){
+    var paid=pm[s.adNo]||0,due=Math.max(0,FEE-paid),st=paid>=FEE?'PAID':paid>0?'PARTIAL':'UNPAID';
+    var bg=i%2===0?'#fff':'#f8fafc';
+    h+='<tr style="background:'+bg+';-webkit-print-color-adjust:exact;print-color-adjust:exact;">';
+    h+='<td style="'+TD()+'text-align:center;color:#9ca3af;">'+(i+1)+'</td>';
+    h+='<td style="'+TD()+'font-weight:800;">'+s.adNo+'</td>';
+    h+='<td style="'+TD()+'">'+s.name+'</td>';
+    h+='<td style="'+TDr()+'color:#059669;">'+fmt(paid)+'</td>';
+    h+='<td style="'+TDr()+'color:'+(due>0?'#dc2626':'#059669')+';">'+fmt(due)+'</td>';
+    h+='<td style="'+TD()+'text-align:center;">'+stBadge(st)+'</td>';
+    h+='</tr>';
+  });
+  h+='<tr style="background:#f0fdfa;border-top:2px solid #0f766e;-webkit-print-color-adjust:exact;print-color-adjust:exact;">';
+  h+='<td colspan="3" style="'+TD()+'font-weight:900;color:#065f46;">TOTAL ('+cs.length+' students)</td>';
+  h+='<td style="'+TDr()+'color:#059669;font-size:11px;">'+fmt(co)+'</td>';
+  h+='<td style="'+TDr()+'color:'+(pn>0?'#dc2626':'#059669')+';font-size:11px;">'+fmt(pn)+'</td>';
+  h+='<td style="'+TD()+'"></td>';
+  h+='</tr>';
+  h+='</tbody></table>';
+  h+='<div style="margin-top:14px;border-top:1px solid #e5e7eb;padding-top:8px;display:flex;justify-content:space-between;font-size:9px;color:#9ca3af;"><span>MDIA — ADF Report</span><span>Report generated: '+TODAY+'</span></div>';
+  h+='</div>';
+  return h;
+}
+
+function buildAllClassesReport(){
+  var pages=[];
+  CL.forEach(function(c){
+    var cs=allS.filter(function(s){return String(s.class)===c});
+    if(cs.length)pages.push('<div class="pr-page">'+buildOneClassPage(c)+'</div>');
+  });
+  return pages.join('');
+}
+
+// ── PRINT / CSV HELPERS ──
 function prHTML(h){document.getElementById('printArea').innerHTML=h;window.print()}
+function dlCSV(filename,rows){var csv='\uFEFF'+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\n');var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
 
-function pHdr(t){return '<div style="text-align:center;margin-bottom:14px;border-bottom:2px solid #0f766e;padding-bottom:10px;"><h1 style="font-size:16px;font-weight:900;margin:0 0 2px;color:#0f766e;">Malik Deenar Islamic Academy</h1><p style="font-size:10px;color:#6b7280;margin:0;">Academic Development Fund</p><p style="font-size:9px;color:#6b7280;margin:0;">'+t+' &mdash; '+new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'})+'</p></div>'}
-function P(){return 'padding:3px 5px;border-bottom:1px solid #e5e7eb;font-size:9px;'}
-function TH(){return 'padding:4px 5px;border-bottom:2px solid #0f766e;font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#0f766e;background:#f0fdfa;'}
+// ── BUTTON WIRING ──
 
-/* Total Report - Class-wise Income + Other Income */
-function buildTotalReport(){
-  var pm=gP(),sI=tI(),oI=tOthI(),exp=tE(),bal=sI+oI-exp;
-  var h='<div style="font-family:\'Plus Jakarta Sans\',sans-serif;padding:10px;">'+pHdr('Total Income & Expense Report');
-  // Class-wise income table
-  h+='<h2 style="font-size:12px;font-weight:800;margin-bottom:8px;color:#0f766e;text-align:left;">Class-wise Student Income</h2>';
-  h+='<table style="width:100%;border-collapse:collapse;margin-bottom:16px;"><thead><tr><th style="'+TH()+'">Class</th><th style="'+TH()+'">Students</th><th style="'+TH()+'">Expected</th><th style="'+TH()+'">Collected</th><th style="'+TH()+'">Pending</th></tr></thead><tbody>';
-  var tStu=0,tExp2=0,tPend=0;
-  CL.forEach(function(c){var cs=allS.filter(function(s){return String(s.class)===c}),ex=cs.length*FEE,co=0;cs.forEach(function(s){co+=(pm[s.adNo]||0)});var pn=ex-co;tStu+=cs.length;tExp2+=co;tPend+=pn;
-    h+='<tr><td style="'+P()+'font-weight:700;">Class '+c+'</td><td style="'+P()+'text-align:center;">'+cs.length+'</td><td style="'+P()+'text-align:right;">'+fmt(ex)+'</td><td style="'+P()+'text-align:right;font-weight:700;color:#065f46;">'+fmt(co)+'</td><td style="'+P()+'text-align:right;color:'+(pn>0?'#991b1b':'#065f46')+';font-weight:700;">'+fmt(pn)+'</td></tr>'});
-  h+='<tr style="font-weight:900;background:#f0fdfa;border-top:2px solid #0f766e;"><td style="'+P()+'">TOTAL</td><td style="'+P()+'text-align:center;">'+tStu+'</td><td style="'+P()+'text-align:right;">'+fmt(tStu*FEE)+'</td><td style="'+P()+'text-align:right;color:#065f46;">'+fmt(tExp2)+'</td><td style="'+P()+'text-align:right;color:'+(tPend>0?'#991b1b':'#065f46')+';">'+fmt(tPend)+'</td></tr></tbody></table>';
-  // Other income
-  h+='<h2 style="font-size:12px;font-weight:800;margin-bottom:8px;color:#92400e;text-align:left;">Other Income</h2>';
-  var oTxns=txns.filter(function(t){return t.type==='other'});
-  if(oTxns.length){h+='<table style="width:100%;border-collapse:collapse;margin-bottom:16px;"><thead><tr><th style="'+TH()+'">Date</th><th style="'+TH()+'">Name</th><th style="'+TH()+'">Amount</th></tr></thead><tbody>'+oTxns.map(function(t){return '<tr><td style="'+P()+'">'+fmtD(t.date)+'</td><td style="'+P()+'">'+(t.name||'—')+'</td><td style="'+P()+'text-align:right;font-weight:700;">'+fmt(t.amount)+'</td></tr>'}).join('')+'<tr style="font-weight:900;background:#fffbeb;border-top:2px solid #92400e;"><td style="'+P()+'" colspan="2">Other Total</td><td style="'+P()+'text-align:right;font-weight:900;color:#92400e;">'+fmt(oI)+'</td></tr></tbody></table>'}else{h+='<p style="font-size:10px;color:#9ca3af;margin-bottom:16px;">No other income recorded</p>'}
-  // Summary
-  h+='<div style="display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;">';
-  h+='<div style="flex:1;min-width:120px;padding:10px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;"><div style="font-size:9px;font-weight:700;color:#065f46;text-transform:uppercase;">Student Income</div><div style="font-size:16px;font-weight:900;color:#065f46;">'+fmt(sI)+'</div></div>';
-  h+='<div style="flex:1;min-width:120px;padding:10px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;"><div style="font-size:9px;font-weight:700;color:#92400e;text-transform:uppercase;">Other Income</div><div style="font-size:16px;font-weight:900;color:#92400e;">'+fmt(oI)+'</div></div>';
-  h+='<div style="flex:1;min-width:120px;padding:10px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px;"><div style="font-size:9px;font-weight:700;color:#991b1b;text-transform:uppercase;">Total Expense</div><div style="font-size:16px;font-weight:900;color:#991b1b;">'+fmt(exp)+'</div></div>';
-  h+='<div style="flex:1;min-width:120px;padding:10px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:6px;"><div style="font-size:9px;font-weight:700;color:#0d5c56;text-transform:uppercase;">Net Balance</div><div style="font-size:16px;font-weight:900;color:'+(bal>=0?'#0d5c56':'#991b1b')+';">'+fmt(bal)+'</div></div></div></div>';
-  return h;
-}
+// 1. EXPENSE REPORT
+document.getElementById('prExp').addEventListener('click',function(){prHTML(buildExpenseReport())});
+document.getElementById('prExpCsv').addEventListener('click',function(){
+  var rows=[['#','Date','Reason','Description','Amount'],...exps.map(function(e,i){return [i+1,fmtD(e.date),e.reason||'',e.description||'',e.amount]}),['','','','TOTAL',tE()]];
+  dlCSV('expense_report.csv',rows);toast('Expense CSV downloaded');
+});
 
-/* Class-wise A4 - fits one class per A4 */
-function buildClsA4(c){
-  var cs=allS.filter(function(s){return String(s.class)===c}).sort(function(a,b){return Number(a.adNo)-Number(b.adNo)}),pm=gP();
-  var ex=cs.length*FEE,co=0,pc=0,pa=0,uc=0;cs.forEach(function(s){var p=pm[s.adNo]||0;co+=p;if(p>=FEE)pc++;else if(p>0)pa++;else uc++});var pn=ex-co;
-  var h='<div style="font-family:\'Plus Jakarta Sans\',sans-serif;padding:10px;" class="npb">'+pHdr('Class '+c+' Payment Report')+
-  '<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">'+
-  '<div style="flex:1;min-width:80px;padding:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:5px;text-align:center;"><div style="font-size:8px;font-weight:700;color:#6b7280;text-transform:uppercase;">Students</div><div style="font-size:18px;font-weight:900;color:#134e4a;">'+cs.length+'</div></div>'+
-  '<div style="flex:1;min-width:80px;padding:8px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:5px;text-align:center;"><div style="font-size:8px;font-weight:700;color:#065f46;text-transform:uppercase;">Collected</div><div style="font-size:18px;font-weight:900;color:#065f46;">'+fmt(co)+'</div></div>'+
-  '<div style="flex:1;min-width:80px;padding:8px;background:#fef2f2;border:1px solid #fecaca;border-radius:5px;text-align:center;"><div style="font-size:8px;font-weight:700;color:#991b1b;text-transform:uppercase;">Pending</div><div style="font-size:18px;font-weight:900;color:#991b1b;">'+fmt(pn)+'</div></div></div>'+
-  '<div style="display:flex;gap:10px;margin-bottom:8px;font-size:9px;font-weight:600;"><span style="color:#065f46;">Paid: '+pc+'</span><span style="color:#92400e;">Partial: '+pa+'</span><span style="color:#991b1b;">Unpaid: '+uc+'</span></div>'+
-  '<table style="width:100%;border-collapse:collapse;"><thead><tr><th style="'+TH()+'width:24px;">#</th><th style="'+TH()+'width:50px;">AD No</th><th style="'+TH()+'">Name</th><th style="'+TH()+'width:65px;text-align:right;">Paid</th><th style="'+TH()+'width:65px;text-align:right;">To Pay</th><th style="'+TH()+'width:52px;text-align:center;">Status</th></tr></thead><tbody>';
-  cs.forEach(function(s,i){var paid=pm[s.adNo]||0,due=Math.max(0,FEE-paid),st,sc;if(paid>=FEE){st='PAID';sc='#065f46'}else if(paid>0){st='PARTIAL';sc='#92400e'}else{st='UNPAID';sc='#991b1b'}
-  h+='<tr><td style="'+P()+'text-align:center;color:#9ca3af;">'+(i+1)+'</td><td style="'+P()+'font-weight:700;">'+s.adNo+'</td><td style="'+P()+'">'+s.name+'</td><td style="'+P()+'text-align:right;font-weight:700;">'+fmt(paid)+'</td><td style="'+P()+'text-align:right;color:'+(due>0?'#991b1b':'#065f46')+';font-weight:700;">'+fmt(due)+'</td><td style="'+P()+'text-align:center;font-weight:800;font-size:8px;color:'+sc+';">'+st+'</td></tr>'});
-  h+='<tr style="font-weight:900;background:#f0fdfa;border-top:2px solid #0f766e;"><td style="'+P()+'" colspan="2">TOTAL ('+cs.length+')</td><td style="'+P()+'"></td><td style="'+P()+'text-align:right;color:#065f46;">'+fmt(co)+'</td><td style="'+P()+'text-align:right;color:'+(pn>0?'#991b1b':'#065f46')+';">'+fmt(pn)+'</td><td style="'+P()+'"></td></tr></tbody></table></div>';
-  return h;
-}
+// 2. CLASS-WISE INCOME
+document.getElementById('prClsInc').addEventListener('click',function(){prHTML(buildClasswiseIncomeReport())});
+document.getElementById('prClsIncCsv').addEventListener('click',function(){
+  var pm=gP();
+  var rows=[['Class','Students','Expected','Collected','Pending','% Collected'],...CL.map(function(c){var cs=allS.filter(function(s){return String(s.class)===c}),ex=cs.length*FEE,co=0;cs.forEach(function(s){co+=(pm[s.adNo]||0)});var pct=ex>0?Math.round(co/ex*100):0;return ['Class '+c,cs.length,ex,co,ex-co,pct+'%']}),['','','','Other Income',tOthI(),''],['','','','Total Income',tI(),''],['','','','Total Expense',tE(),''],['','','','Net Balance',tI()-tE(),'']];
+  dlCSV('classwise_income_report.csv',rows);toast('Class-wise income CSV downloaded');
+});
 
-/* Expense Report */
-function buildExpReport(){
-  var h='<div style="font-family:\'Plus Jakarta Sans\',sans-serif;padding:10px;">'+pHdr('Expense Report');
-  h+='<div style="margin-bottom:10px;font-size:13px;font-weight:800;color:#991b1b;text-align:left;">Total Expenses: '+fmt(tE())+'</div>';
-  h+='<table style="width:100%;border-collapse:collapse;"><thead><tr><th style="'+TH()+'">Date</th><th style="'+TH()+'">Reason</th><th style="'+TH()+'">Description</th><th style="'+TH()+'">Amount</th></tr></thead><tbody>';
-  if(exps.length){h+=exps.map(function(e){return '<tr><td style="'+P()+'">'+fmtD(e.date)+'</td><td style="'+P()+'font-weight:600;">'+(e.reason||'—')+'</td><td style="'+P()+'color:#6b7280;">'+(e.description||'—')+'</td><td style="'+P()+'text-align:right;font-weight:700;color:#991b1b;">-'+fmt(e.amount)+'</td></tr>'}).join('')}
-  h+='<tr style="font-weight:900;background:#fef2f2;border-top:2px solid #991b1b;"><td style="'+P()+'" colspan="3">TOTAL</td><td style="'+P()+'text-align:right;font-weight:900;color:#991b1b;">-'+fmt(tE())+'</td></tr>';
-  h+='</tbody></table></div>';
-  return h;
-}
+// 3. ALL CLASSES STUDENT STATUS
+document.getElementById('prAllCls').addEventListener('click',function(){prHTML(buildAllClassesReport())});
+document.getElementById('prAllClsCsv').addEventListener('click',function(){
+  var pm=gP();
+  var rows=[['Class','AD No','Name','Paid','Due','Status']];
+  CL.forEach(function(c){allS.filter(function(s){return String(s.class)===c}).sort(function(a,b){return Number(a.adNo)-Number(b.adNo)}).forEach(function(s){var paid=pm[s.adNo]||0,due=Math.max(0,FEE-paid),st=paid>=FEE?'Paid':paid>0?'Partial':'Unpaid';rows.push(['Class '+c,s.adNo,s.name,paid,due,st])})});
+  dlCSV('all_classes_student_status.csv',rows);toast('All classes CSV downloaded');
+});
 
-/* Wire print buttons with choice modal */
-document.getElementById('prFull').addEventListener('click',function(){showChoice('Total Report',function(act){if(act==='print'){prHTML(buildTotalReport())}else{dlCSV('total_report.csv',[['Class','Students','Expected','Collected','Pending'],...CL.map(function(c){var cs=allS.filter(function(s){return String(s.class)===c}),ex=cs.length*FEE,pm=gP(),co=0;cs.forEach(function(s){co+=(pm[s.adNo]||0)});return ['Class '+c,cs.length,ex,co,ex-co]}),['','','','','Student Income','',''+tI()],['','','','','Other Income','',''+tOthI()],['','','','','Total Expense','',''+tE()],['','','','','Net Balance','',''+(tI()+tOthI()-tE())]])}})});
-document.getElementById('prCls').addEventListener('click',function(){showChoice('Class-wise Report (A4)',function(act){if(act==='print'){var h='<div>';CL.forEach(function(c,i){if(!allS.filter(function(s){return String(s.class)===c}).length)return;if(i>0)h+='<div class="pb"></div>';h+=buildClsA4(c)});h+='</div>';prHTML(h)}else{var rows=[['Class','Students','Expected','Collected','Pending'],...CL.map(function(c){var cs=allS.filter(function(s){return String(s.class)===c}),ex=cs.length*FEE,pm=gP(),co=0;cs.forEach(function(s){co+=(pm[s.adNo]||0)});return ['Class '+c,cs.length,ex,co,ex-co]}),['','','','','Student Income','',''+tI()],['','','','','Other Income','',''+tOthI()],['','','','','Total Expense','',''+tE()],['','','','','Net Balance','',''+(tI()+tOthI()-tE())]];dlCSV('classwise_report.csv',rows)}})});
-document.getElementById('prExp').addEventListener('click',function(){showChoice('Expense Report',function(act){if(act==='print'){prHTML(buildExpReport())}else{var rows=[['Date','Reason','Description','Amount'],...exps.map(function(e){return [fmtD(e.date),e.reason||'',e.description||'',e.amount]})];dlCSV('expense_report.csv',rows)}})});
-document.getElementById('prSingle').addEventListener('click',function(){var c=document.getElementById('prSel').value;if(!c){toast('Select a class','er');return}showChoice('Class '+c+' Report',function(act){if(act==='print'){prHTML('<div style="font-family:\'Plus Jakarta Sans\',sans-serif;">'+buildClsA4(c)+'</div>')}else{var cs=allS.filter(function(s){return String(s.class)===c}),pm=gP(),rows=[['AD No','Name','Class','Paid','To Pay','Status'],...cs.map(function(s){var paid=pm[s.adNo]||0,due=FEE-paid,st=paid>=FEE?'Paid':paid>0?'Partial':'Unpaid';return [s.adNo,s.name,'Class '+s.class,paid,due,st]})];dlCSV('class_'+c+'_report.csv',rows)}})});
+// 4. SELECT CLASS REPORT
+document.getElementById('prSingle').addEventListener('click',function(){var c=document.getElementById('prSel').value;if(!c){toast('Select a class first','er');return}prHTML('<div>'+buildOneClassPage(c)+'</div>')});
+document.getElementById('prSingleCsv').addEventListener('click',function(){
+  var c=document.getElementById('prSel').value;if(!c){toast('Select a class first','er');return}
+  var pm=gP(),cs=allS.filter(function(s){return String(s.class)===c}).sort(function(a,b){return Number(a.adNo)-Number(b.adNo)});
+  var rows=[['AD No','Name','Class','Paid','Due','Status'],...cs.map(function(s){var paid=pm[s.adNo]||0,due=Math.max(0,FEE-paid),st=paid>=FEE?'Paid':paid>0?'Partial':'Unpaid';return [s.adNo,s.name,'Class '+c,paid,due,st]})];
+  dlCSV('class_'+c+'_report.csv',rows);toast('Class '+c+' CSV downloaded');
+});
 
 init();
 </script>
